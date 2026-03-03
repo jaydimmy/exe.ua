@@ -19,9 +19,19 @@ test.describe("Authentication", () => {
     await loginPage.verifyPasswordRequiredError();
   });
 
-  test("[AUTH-003] Login fails with invalid password", async ({ loginPage }) => {
+  test("[AUTH-003] Login fails with invalid password", async ({
+    loginPage,
+  }) => {
     await loginPage.open();
     await loginPage.login(VALID_EMAIL, INVALID_PASSWORD);
     await loginPage.verifyInvalidCredentialsError();
+  });
+
+  test("[AUTH-004] Successful logout", async ({ loginPage, homePage }) => {
+    await loginPage.open();
+    await loginPage.login(VALID_EMAIL, VALID_PASSWORD);
+    await homePage.nav.verifyUserIsLoggedIn();
+    await homePage.nav.clickLogoutButton();
+    await homePage.nav.verifyUserIsLoggedOut();
   });
 });

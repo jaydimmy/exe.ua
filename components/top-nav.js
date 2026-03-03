@@ -6,6 +6,7 @@ export class TopNav {
     this.container = page.locator("#topnav");
     this.loginButton = this.container.getByRole("link", { name: "Вхід" });
     this.profileButton = this.container.locator('a[href*="my"]');
+    this.logoutButton = this.container.locator('a[href*="logout"]');
   }
 
   async verifyUserIsLoggedIn() {
@@ -14,5 +15,13 @@ export class TopNav {
 
   async clickLoginButton() {
     await this.loginButton.click();
+  }
+
+  async clickLogoutButton() {
+    await this.logoutButton.click();
+  }
+
+  async verifyUserIsLoggedOut() {
+    await expect(this.logoutButton).toBeHidden();
   }
 }
